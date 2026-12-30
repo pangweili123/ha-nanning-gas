@@ -1,0 +1,61 @@
+{
+  "title": "Nanning Gas",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a gas meter",
+        "description": "Choose a unique label without an address or phone number. Use your own valid Zhongran Online credentials. They are stored locally after a successful reading.",
+        "data": {
+          "name": "Meter name",
+          "user_id": "User ID",
+          "ic_card_code": "IC card number",
+          "access_token": "Access token"
+        }
+      },
+      "reconfigure": {
+        "title": "Renew access",
+        "description": "Update this meter only. Leave User ID blank to keep the existing value. To add another card, start a new integration.",
+        "data": {
+          "user_id": "User ID (optional)",
+          "access_token": "New access token"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a name of 1 to 40 characters.",
+      "duplicate_name": "Choose a different meter name.",
+      "duplicate": "This card is already linked. Reconfigure its existing entry.",
+      "invalid": "Check the user ID, card number and token, or try again later.",
+      "required": "Enter an access token.",
+      "auth": "Authorization failed. Check your token.",
+      "limited": "The service is limiting requests. Try again later.",
+      "network": "Could not reach the gas service. Check your network.",
+      "service": "Query failed. Check the account details or try again later.",
+      "storage": "Could not save the credentials. Check permissions and free space."
+    },
+    "abort": {
+      "already_configured": "This meter is already linked.",
+      "missing": "No credentials found for the existing meter.",
+      "reconfigure_successful": "Access verified and updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling and notifications",
+        "description": "Enter 300 to 86400 seconds. Home Assistant sends a reminder when the balance falls below each threshold. Quiet hours run from 21:00 to 08:00 China time.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "notify": "Balance and top-up reminders",
+          "low": "Once daily (CNY)",
+          "medium": "Twice daily (CNY)",
+          "high": "Three times daily (CNY)",
+          "critical": "Urgent (CNY)"
+        }
+      }
+    },
+    "error": {
+      "levels": "Enter four strictly descending amounts, each greater than 0 and less than 100000."
+    }
+  }
+}

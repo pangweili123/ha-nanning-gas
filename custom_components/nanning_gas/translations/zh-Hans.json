@@ -1,0 +1,61 @@
+{
+  "title": "南宁燃气",
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加燃气表",
+        "description": "为每张卡取不同的名称，请勿使用地址或手机号。需要本人有效的中燃在线授权。验证读数后在本机保存。",
+        "data": {
+          "name": "名称",
+          "user_id": "用户 ID",
+          "ic_card_code": "IC 卡号",
+          "access_token": "访问令牌（Token）"
+        }
+      },
+      "reconfigure": {
+        "title": "更新燃气授权",
+        "description": "仅更新当前表的授权。用户 ID 留空则沿用原值。添加另一张卡请返回添加集成。",
+        "data": {
+          "user_id": "用户 ID（选填）",
+          "access_token": "新访问令牌（Token）"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "名称需为 1 至 40 个字符",
+      "duplicate_name": "请为这块表取一个不同的名称",
+      "duplicate": "这张卡已添加，请到原设备更新授权",
+      "invalid": "请检查用户 ID、IC 卡号和令牌，或稍后重新查询",
+      "required": "请填写访问令牌",
+      "auth": "授权未通过，请核对令牌",
+      "limited": "查询次数受限，请稍后重试",
+      "network": "无法连接燃气服务，请检查网络",
+      "service": "查询未成功，请核对信息或稍后重试",
+      "storage": "本机授权存储写入失败，请检查权限或空间"
+    },
+    "abort": {
+      "already_configured": "该燃气表已添加",
+      "missing": "没有找到旧表授权记录",
+      "reconfigure_successful": "已验证并更新授权"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "查询与提醒",
+        "description": "查询间隔 300 至 86400 秒。低于对应金额时提醒，21:00 至次日 08:00 静默。提醒使用 Home Assistant 通知。",
+        "data": {
+          "scan_interval": "查询间隔（秒）",
+          "notify": "余额和充值提醒",
+          "low": "每天一次（元）",
+          "medium": "每天两次（元）",
+          "high": "每天三次（元）",
+          "critical": "紧急提醒（元）"
+        }
+      }
+    },
+    "error": {
+      "levels": "四个金额必须从大到小，均大于 0 且小于 100000"
+    }
+  }
+}

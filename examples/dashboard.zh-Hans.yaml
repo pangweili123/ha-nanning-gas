@@ -1,0 +1,96 @@
+# 在副本里把 nanning_gas_example_ 替换成燃气表的实体前缀，保留末尾下划线。
+title: 南宁燃气
+views:
+  - title: 用气概览
+    path: overview
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: 账户概况
+            icon: mdi:fire
+          - type: tile
+            entity: sensor.nanning_gas_example_effegas
+            name: 燃气余额
+            color: teal
+            vertical: true
+          - type: tile
+            entity: sensor.nanning_gas_example_days_left
+            name: 预计可用
+            color: teal
+            vertical: true
+          - type: tile
+            entity: sensor.nanning_gas_example_status
+            name: 数据状态
+            grid_options: {columns: 12}
+          - type: tile
+            entity: sensor.nanning_gas_example_volume_m3
+            name: 累计用气
+          - type: tile
+            entity: button.nanning_gas_example_refresh
+            name: 立即查询
+            hide_state: true
+            tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.nanning_gas_example_refresh}}
+            icon_tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.nanning_gas_example_refresh}}
+          - type: markdown
+            title: 最近抄表
+            content: |
+              {% set rows = state_attr('sensor.nanning_gas_example_last_meter', 'recent') or [] %}
+              {% if rows %}
+              | 日期 | 余额 元 | 累计用气 m³ |
+              | :-- | --: | --: |
+              {% for row in rows -%}
+              | {{ row.time[5:10] }} | {{ '%.2f' | format(row.balance) }} | {{ '%.2f' | format(row.gas) }} |
+              {% endfor %}
+              {% else %}
+              暂无有效抄表记录
+              {% endif %}
+          - type: entities
+            title: 读数与同步
+            show_header_toggle: false
+            entities:
+              - {entity: sensor.nanning_gas_example_last_meter, name: 抄表时间}
+              - {entity: sensor.nanning_gas_example_last_success, name: 查询成功}
+              - {entity: sensor.nanning_gas_example_last_balance, name: 上次有效余额}
+              - {entity: sensor.nanning_gas_example_failures, name: 连续失败}
+      - type: grid
+        cards:
+          - type: heading
+            heading: 用气与费用
+            icon: mdi:chart-line
+          - type: markdown
+            content: |
+              {% macro amount(id, places=2) -%}
+                {%- set v = states('sensor.nanning_gas_example_' ~ id) -%}
+                {{- ('%.*f' | format(places, v | float)) if is_number(v) else '—' -}}
+              {%- endmacro %}
+
+              | 时段 | 用气量 m³ | 估算费用 元 |
+              | :-- | --: | --: |
+              | 今日 | {{ amount('today_gas') }} | {{ amount('today_cost') }} |
+              | 昨日 | {{ amount('yesterday_gas') }} | {{ amount('yesterday_cost') }} |
+              | 本月 | {{ amount('month_gas') }} | {{ amount('month_cost') }} |
+              | 上月 | {{ amount('last_month_gas') }} | {{ amount('last_month_cost') }} |
+              | 7 天日均 | {{ amount('avg7_gas') }} | {{ amount('avg7_cost') }} |
+              | 30 天日均 | {{ amount('avg30_gas') }} | {{ amount('avg30_cost') }} |
+
+              按抄表日期统计，费用按余额变化估算。缺少起止读数或无法推算时显示「—」。
+          - type: history-graph
+            title: 近 10 天余额
+            hours_to_show: 240
+            entities:
+              - entity: sensor.nanning_gas_example_effegas
+                name: 余额
+          - type: markdown
+            title: 充值记录
+            content: |
+              {% set amount = states('sensor.nanning_gas_example_topup_amount') %}
+              {% if is_number(amount) %}
+              **余额净增约 {{ '%.2f' | format(amount | float) }} 元**
+
+              记录于 {{ states('sensor.nanning_gas_example_topup_time') }} 抄表时。实际充值金额和时间以燃气账单为准。
+              {% else %}
+              暂未记录到余额增加
+              {% endif %}

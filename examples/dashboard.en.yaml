@@ -1,0 +1,96 @@
+# Replace nanning_gas_example_ throughout a copy with the prefix of your meter, including the last underscore.
+title: Nanning Gas
+views:
+  - title: Overview
+    path: overview
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Account
+            icon: mdi:fire
+          - type: tile
+            entity: sensor.nanning_gas_example_effegas
+            name: Balance
+            color: teal
+            vertical: true
+          - type: tile
+            entity: sensor.nanning_gas_example_days_left
+            name: Days left
+            color: teal
+            vertical: true
+          - type: tile
+            entity: sensor.nanning_gas_example_status
+            name: Data status
+            grid_options: {columns: 12}
+          - type: tile
+            entity: sensor.nanning_gas_example_volume_m3
+            name: Total gas
+          - type: tile
+            entity: button.nanning_gas_example_refresh
+            name: Refresh now
+            hide_state: true
+            tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.nanning_gas_example_refresh}}
+            icon_tap_action: {action: perform-action, perform_action: button.press, target: {entity_id: button.nanning_gas_example_refresh}}
+          - type: markdown
+            title: Recent readings
+            content: |
+              {% set rows = state_attr('sensor.nanning_gas_example_last_meter', 'recent') or [] %}
+              {% if rows %}
+              | Date | Balance CNY | Total gas m³ |
+              | :-- | --: | --: |
+              {% for row in rows -%}
+              | {{ row.time[5:10] }} | {{ '%.2f' | format(row.balance) }} | {{ '%.2f' | format(row.gas) }} |
+              {% endfor %}
+              {% else %}
+              No valid reading yet
+              {% endif %}
+          - type: entities
+            title: Readings and sync
+            show_header_toggle: false
+            entities:
+              - {entity: sensor.nanning_gas_example_last_meter, name: Meter time}
+              - {entity: sensor.nanning_gas_example_last_success, name: Last query}
+              - {entity: sensor.nanning_gas_example_last_balance, name: Last balance}
+              - {entity: sensor.nanning_gas_example_failures, name: Failures}
+      - type: grid
+        cards:
+          - type: heading
+            heading: Usage and costs
+            icon: mdi:chart-line
+          - type: markdown
+            content: |
+              {% macro amount(id, places=2) -%}
+                {%- set v = states('sensor.nanning_gas_example_' ~ id) -%}
+                {{- ('%.*f' | format(places, v | float)) if is_number(v) else '—' -}}
+              {%- endmacro %}
+
+              | Period | Gas m³ | Est. CNY |
+              | :-- | --: | --: |
+              | Today | {{ amount('today_gas') }} | {{ amount('today_cost') }} |
+              | Yesterday | {{ amount('yesterday_gas') }} | {{ amount('yesterday_cost') }} |
+              | Month to date | {{ amount('month_gas') }} | {{ amount('month_cost') }} |
+              | Last month | {{ amount('last_month_gas') }} | {{ amount('last_month_cost') }} |
+              | 7-day mean | {{ amount('avg7_gas') }} | {{ amount('avg7_cost') }} |
+              | 30-day mean | {{ amount('avg30_gas') }} | {{ amount('avg30_cost') }} |
+
+              Costs use the change in balance. A dash means that a boundary reading is missing or the estimate is unreliable.
+          - type: history-graph
+            title: Balance over 10 days
+            hours_to_show: 240
+            entities:
+              - entity: sensor.nanning_gas_example_effegas
+                name: Balance
+          - type: markdown
+            title: Top-ups
+            content: |
+              {% set amount = states('sensor.nanning_gas_example_topup_amount') %}
+              {% if is_number(amount) %}
+              **Estimated net increase of CNY {{ '%.2f' | format(amount | float) }}**
+
+              Observed at {{ states('sensor.nanning_gas_example_topup_time') }}. Check your bill for the actual payment amount and date.
+              {% else %}
+              No balance increase recorded yet
+              {% endif %}
