@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from runpy import run_path
 import struct
 import zipfile
 
@@ -38,8 +39,12 @@ def verify():
     manifest = load(PKG / "manifest.json")
     assert manifest["domain"] == PKG.name and manifest["config_flow"]
     assert all(manifest[k] for k in ("documentation", "issue_tracker", "name", "codeowners"))
-    assert load(ROOT / "hacs.json")["homeassistant"] == "2026.2.3"
-    assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
+    assert list(manifest) == ["domain", "name", *sorted(manifest.keys() - {"domain", "name"})]
+    assert manifest["categories"] == ["energy.meters_monitoring"]
+    hacs = load(ROOT / "hacs.json")
+    assert hacs["homeassistant"] == "2026.2.3" and hacs["country"] == "CN"
+    version = manifest["version"]
+    assert re.fullmatch(r"\d+\.\d+\.\d+", version)
     for name in FILES:
         f = PKG / name
         assert f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(PKG)
@@ -49,6 +54,7 @@ def verify():
             data = f.read_bytes()
             assert data[:8] == b"\x89PNG\r\n\x1a\n"
             assert struct.unpack(">II", data[16:24]) == ((512, 512) if "@2x" in name else (256, 256))
+    assert run_path(str(PKG / "const.py"))["VERSION"] == version
     en = load(PKG / "translations/en.json")
     zh = load(PKG / "translations/zh-Hans.json")
     assert en == load(PKG / "strings.json") and en != zh
@@ -61,7 +67,7 @@ def verify():
             link = (path[0] or path[1]).split("#")[0]
             if link and not link.startswith("https://"):
                 assert (doc.parent / link).is_file(), (doc.name, link)
-    return manifest["version"]
+    return version
 
 
 def main():

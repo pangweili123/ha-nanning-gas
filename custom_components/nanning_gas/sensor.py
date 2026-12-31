@@ -3,7 +3,7 @@ from homeassistant.components.sensor import SensorEntity
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, VERSION
 from .coordinator import STATUS
 from .language import LABELS, EN_STATUS
 
@@ -45,8 +45,13 @@ class MeterEntity(CoordinatorEntity):
         self._attr_unique_id = f"{coord.prefix}_{key}"
         self._attr_icon = f"mdi:{icon}"
         meter_id = "gas_meter" if coord.profile == "legacy" else coord.profile
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, meter_id)},
-            name=coord.title, manufacturer="Nanning Gas", model="IC card gas meter", sw_version="2.0.0")
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, meter_id)},
+            name=coord.title,
+            manufacturer="Nanning Gas",
+            model="IC card gas meter",
+            sw_version=VERSION,
+        )
 
     @property
     def suggested_object_id(self):

@@ -1,5 +1,19 @@
 # 更新记录 · Changelog
 
+## v2.0.1
+
+### 简体中文
+
+- 在发布元数据中标注中国地区与能源下的计量监测分类。
+- 更新[中英文安装指南](docs/install.zh-Hans.md)，覆盖 Home Assistant 2026.11 起的市场、旧版 HACS 和手动安装。
+- 最低支持 Home Assistant Core 2026.2.3。安装包为 `nanning_gas-2.0.1.zip`，可对照 `SHA256SUMS.txt` 校验。
+
+### English
+
+- Declare China as the supported country and classify the integration under energy meters and monitoring.
+- Document Marketplace installation on Home Assistant 2026.11 and later, HACS on older releases and manual installation. [Installation guide](docs/install.en.md)
+- Requires Home Assistant Core 2026.2.3 or later. The release includes `nanning_gas-2.0.1.zip` and `SHA256SUMS.txt` for verification.
+
 ## v2.0.0
 
 ### 简体中文

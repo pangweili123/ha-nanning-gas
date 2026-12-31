@@ -18,4 +18,6 @@ python -B -m unittest discover -s tests -v
 python -B build.py
 ```
 
-输出文件 / Output: `dist/nanning_gas-2.0.0.zip` and `dist/SHA256SUMS.txt`.
+v2.0.1 生成 `dist/nanning_gas-2.0.1.zip` 和 `dist/SHA256SUMS.txt`。
+
+Building v2.0.1 produces `dist/nanning_gas-2.0.1.zip` and `dist/SHA256SUMS.txt`.

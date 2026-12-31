@@ -2,17 +2,21 @@
 
 [Home](../README.en.md) · [简体中文](install.zh-Hans.md)
 
-You need Home Assistant administrator access, [your three authorization values](access.en.md) and a restorable backup. Pick **A or B** and then complete C. HACS is optional. This package is a custom integration, so the add-on store is the wrong installation screen.
+You need Home Assistant administrator access, [your three authorization values](access.en.md) and a restorable backup. The minimum supported version is Home Assistant Core 2026.2.3. Choose one installation route, then [set up your first meter](#configure).
+
+- [Marketplace](#marketplace) for Home Assistant 2026.11 or later.
+- [HACS](#hacs) for Home Assistant 2026.2.3 through 2026.10.
+- [Manual ZIP installation](#zip) for all supported versions.
 
 <a id="zip"></a>
-## A · Manual installation, including private repositories
+## A · Manual ZIP installation
 
 ### 1. Download and extract
 
-Open the [v2.0.0 release](https://github.com/pangweili123/ha-nanning-gas/releases/tag/v2.0.0), expand **Assets** and download `nanning_gas-2.0.0.zip`. For a private repository, sign in to a GitHub account with access. If you have the file already, extract it on your computer.
+Open the [v2.0.1 release](https://github.com/pangweili123/ha-nanning-gas/releases/tag/v2.0.1), expand **Assets** and download `nanning_gas-2.0.1.zip`. You can check the downloaded file against `SHA256SUMS.txt` on the same page.
 
 - The installation archive opens directly into `custom_components`.
-- If you downloaded GitHub's automatic `Source code (zip)`, first open the outer `ha-nanning-gas-2.0.0` folder and find `custom_components/nanning_gas`.
+- If you downloaded GitHub's automatic `Source code (zip)`, first open the outer `ha-nanning-gas-2.0.1` folder and find `custom_components/nanning_gas`.
 - Copy only the `nanning_gas` directory. Keep the repository root, tests, docs and examples outside the configuration directory.
 
 ### 2. Locate your Home Assistant configuration directory
@@ -44,26 +48,34 @@ configuration directory/
         └── …remaining package files
 ```
 
-Open `custom_components/nanning_gas/manifest.json` and confirm that `domain` is `nanning_gas`. Watch for a duplicated `custom_components`, a second `nanning_gas` folder or an extra version directory. Continue to C.
+Open `custom_components/nanning_gas/manifest.json` and confirm that `domain` is `nanning_gas` and `version` is `2.0.1`. Continue to C.
+
+<a id="marketplace"></a>
+## B · Install from a Marketplace link (Home Assistant 2026.11 or later)
+
+1. Go to **Settings → Marketplace** and select **Add from link** in the upper-right corner.
+2. Connect GitHub if prompted, enter `https://github.com/pangweili123/ha-nanning-gas` and select **Add**. If asked for a type, choose **Integration**. Enter the gas service credentials only in the gas meter setup form.
+3. Open the newly added **Nanning Gas / 南宁燃气** project. Select **Install**, verify the version and confirm. If you land in the gas meter setup form, start at step 3 in section C. Otherwise, restart if prompted and start at step 2.
+
+Home Assistant 2026.11 automatically migrates existing HACS installations and custom repositories to the Marketplace. For subsequent releases, install the update under **Settings → Updates** and follow the restart prompt. See the [Home Assistant Marketplace guide](https://www.home-assistant.io/integrations/marketplace/#custom-repositories).
 
 <a id="hacs"></a>
-## B · Install and update through HACS
+## B · Download through HACS (Home Assistant 2026.2.3 through 2026.10)
 
-**Prerequisite**　The GitHub repository must be public and HACS must be configured. [HACS cannot read private repositories](https://www.hacs.xyz/docs/faq/private_repositories/). If the repository is private and HACS reports 404 or cannot find it, use A. Never enter a gas service token into HACS.
+If you already have HACS, start at step 2. Enter the gas service credentials only in the gas meter setup form.
 
 1. If needed, follow the [official HACS installation guide](https://www.hacs.xyz/docs/use/download/download/) and confirm that HACS opens in the sidebar.
 2. In HACS, open the upper-right **⋮ → Custom repositories** menu.
 3. Enter `https://github.com/pangweili123/ha-nanning-gas`. Use the repository URL without a ZIP name, branch or `/releases` suffix.
-4. Choose **Integration** as the type and select **Add**. Dashboard and Theme are different types.
-5. Return to HACS and search for `Nanning Gas` or `南宁燃气`. Open the result and select **Download**. Choose a stable version, confirm and wait for completion.
-6. When a restart is pending, continue to C. Adding a custom repository makes it discoverable. Downloading and configuring the integration are separate steps.
+4. Choose **Integration** as the type and select **Add**.
+5. Return to HACS and search for `Nanning Gas` or `南宁燃气`. Open the result and select **Download**. Choose a stable version, confirm and wait for completion, then continue to C.
 
 <a id="configure"></a>
-## C · Restart and add the first meter
+## C · Set up the first meter
 
-1. In **Settings → System**, open the power menu at the top right and select **Restart Home Assistant**. Schedule this for a time when a brief interruption to automations is acceptable. The host and router can stay on.
+1. After a manual or HACS download, open the power menu in **Settings → System** and select **Restart Home Assistant**. Schedule this for a time when a brief interruption to automations is acceptable.
 2. When HA returns, refresh the browser. Go to **Settings → Devices & services → Integrations → Add integration**. Search for `Nanning Gas` or `南宁燃气`. With My Home Assistant configured you can also [open the setup dialog](https://my.home-assistant.io/redirect/config_flow_start/?domain=nanning_gas).
-3. Select the integration and confirm setup. Enter a meter name and the user ID, IC card number and access token from the [access guide](access.en.md). Keep any leading zeros in the card number. Use only meters you are authorized to manage.
+3. In the gas meter form, enter a meter name and the user ID, IC card number and access token from the [access guide](access.en.md). Keep any leading zeros in the card number. Use only meters you are authorized to manage.
 4. Select **Submit** once. HA requests a current reading. On success, optionally choose an area and finish. If validation fails, correct the indicated issue and re-enter masked fields.
 5. Open the device. Each meter should provide 25 sensors and one button. Verify the balance, last successful query, data status and last valid reading. Statistics may be empty at first.
 
@@ -74,8 +86,8 @@ Open `custom_components/nanning_gas/manifest.json` and confirm that `domain` is 
 <a id="dashboard"></a>
 ## D · Optional dashboard
 
-1. Open the meter's Data status entity and copy its entity ID from settings. An example is `sensor.nanning_gas_0123456789_status`. The middle portion is generated locally.
-2. Remove the initial `sensor.` and final `status`. The example prefix is `nanning_gas_0123456789_`. **Keep the trailing underscore.**
+1. Open the meter's Data status entity and copy its entity ID from settings. An example is `sensor.nanning_gas_demo_status`. The middle portion is generated locally.
+2. Remove the initial `sensor.` and final `status`. The example prefix is `nanning_gas_demo_`. **Keep the trailing underscore.**
 3. Copy the [English template](../examples/dashboard.en.yaml). Replace every `nanning_gas_example_` in your copy with the meter's actual prefix. The example ID will not work as-is.
 4. In **Settings → Dashboards**, create a blank dashboard, open it, enter edit mode and select **⋮ → Raw configuration editor**. Paste only into the new empty dashboard and save. Replacing an existing dashboard's configuration would overwrite its views.
 5. Check the balance, units and reading table. If a card reports a missing entity, use the actual ID from the device page for any renamed entities. You can make a separate dashboard per meter.
@@ -86,7 +98,8 @@ The templates target new UI entries. Existing migrated meters should keep their 
 ## Updating, rolling back and troubleshooting
 
 - **Before updates** make a restorable HA backup. Keep the existing integration entry. Only replace `custom_components/nanning_gas`. Preserve the rest of `custom_components` and `.storage`.
-- **Manual updates** require a backup of the old component outside the configuration directory. Replace its folder with the new version, restart HA and check the readings. For HACS-managed installations, update through HACS.
+- **Marketplace or HACS updates** use the same installation channel. Marketplace updates appear under **Settings → Updates**. Restart when prompted and check the readings.
+- **Manual updates** require a backup of the old component outside the configuration directory. Replace its folder with the new version, restart HA and check the readings.
 - **Older YAML installations** have no general migration tool in this release. A plain YAML credential block is not imported automatically. Back up first, make sure you can renew access, add the meter in the UI and verify automations. Already migrated entries retain a compatibility path.
 - **Rollback** by restoring the previous component and restarting HA. If storage or entry formats changed, restore the matching data from backup. A full backup restore will also affect unrelated changes.
 - **Missing integration**? Check the path, HA version and full restart. Refresh the browser. Search for `nanning_gas` in Settings → System → Logs. See [troubleshooting](usage.en.md).

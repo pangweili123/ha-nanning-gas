@@ -53,7 +53,7 @@
 
 | 现象 | 建议 |
 | --- | --- |
-| HACS 找不到项目 | 私有仓库请[手动安装](install.zh-Hans.md#zip)。公开后检查地址和 Integration 类型。 |
+| 市场或 HACS 找不到项目 | 先按版本[从市场链接添加](install.zh-Hans.md#marketplace)或[在 HACS 添加自定义仓库](install.zh-Hans.md#hacs)。需要时可[手动安装](install.zh-Hans.md#zip)。 |
 | 重启后搜索不到集成 | 核对目录和版本，刷新浏览器，检查是否真正重启 HA。 |
 | 授权失效 | 核对绑定关系，在原条目[更新令牌](access.zh-Hans.md)。其他服务异常不一定需要换令牌。 |
 | 网络异常 | 检查 HA 主机的 DNS、时间和外网。一般临时故障按 30、60、120、240、300 秒重试，恢复后回到正常周期。 |

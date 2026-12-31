@@ -1,6 +1,9 @@
 {
   "domain": "nanning_gas",
   "name": "Nanning Gas (南宁燃气)",
+  "categories": [
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@pangweili123"
   ],
@@ -13,5 +16,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/pangweili123/ha-nanning-gas/issues",
   "requirements": [],
-  "version": "2.0.0"
+  "version": "2.0.1"
 }

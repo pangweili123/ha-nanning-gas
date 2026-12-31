@@ -53,7 +53,7 @@ Regular reminders are spaced at least 30 minutes apart. Urgent escalation has a 
 
 | Symptom | What to check |
 | --- | --- |
-| HACS cannot find the project | [Use the ZIP](install.en.md#zip) while private. When public, check the repository URL and Integration category. |
+| Marketplace or HACS cannot find the project | [Add it from a Marketplace link](install.en.md#marketplace) or [add a custom repository in HACS](install.en.md#hacs), depending on your Home Assistant version. You can also [install the ZIP](install.en.md#zip). |
 | Missing from Add integration | Check the directory structure, HA version, browser cache and full HA restart. |
 | Authorization expired | Check the linked meter and [renew access](access.en.md) on the existing entry. Other errors do not necessarily require a new token. |
 | Network failure | Check DNS, time and Internet access on the HA host. Typical transient retries are 30, 60, 120, 240 and 300 seconds, returning to normal after success. |

@@ -27,9 +27,17 @@ jobs:
       - run: python -m pip install "requests>=2.32,<3" "pyyaml>=6,<7"
       - run: python -B -m unittest discover -s tests -v
       - run: python -B build.py
+  hassfest:
+    name: Home Assistant hassfest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: home-assistant/actions/hassfest@edeabbe599813c3fe3fedaca2291cb63968e4311
   hacs:
     name: Public HACS validation
-    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

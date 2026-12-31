@@ -12,18 +12,16 @@
 
 | 使用场景 | 推荐路径 |
 | --- | --- |
-| 仓库私有，已获得访问权限或拿到安装包 | [下载 ZIP 并手动安装](docs/install.zh-Hans.md#zip) |
-| 仓库已公开，已经安装 HACS | [在 HACS 添加自定义仓库](docs/install.zh-Hans.md#hacs) |
-| 尚未安装 HACS | 可直接手动安装，或先看 [HACS 安装指南](https://www.hacs.xyz/docs/use/download/download/) |
+| Home Assistant 2026.11 或更新版本 | [在「设置 → 市场」从链接添加](docs/install.zh-Hans.md#marketplace) |
+| Home Assistant 2026.2.3 至 2026.10，已安装 HACS | [在 HACS 添加自定义仓库](docs/install.zh-Hans.md#hacs) |
+| 希望手动复制文件 | [下载 ZIP 并手动安装](docs/install.zh-Hans.md#zip) |
 | 已经有旧版 | [先备份，确认授权与升级路径](docs/install.zh-Hans.md#upgrade) |
 
-1. 下载 [v2.0.0 的安装包](https://github.com/pangweili123/ha-nanning-gas/releases/tag/v2.0.0) 或用 HACS 下载。**私有仓库不支持 HACS 直接下载。**
-2. 手动安装时，确认 `configuration.yaml` 所在目录下面有 `custom_components/nanning_gas/manifest.json`。
-3. 重启 Home Assistant。在 **设置 → 设备与服务 → 添加集成** 搜索 `Nanning Gas` 或 `南宁燃气`。
-4. 填入名称和三项授权信息。添加成功后，打开设备页核对余额和抄表时间。无需在 YAML 中填写密码。
-5. 想显示下方示例页面，再按[仪表盘步骤](docs/install.zh-Hans.md#dashboard)导入模板，并替换为你的实体前缀。
+通过市场或 HACS 安装时，先添加自定义仓库 `https://github.com/pangweili123/ha-nanning-gas`。手动安装请在 [v2.0.1 发布页](https://github.com/pangweili123/ha-nanning-gas/releases/tag/v2.0.1) 下载 `nanning_gas-2.0.1.zip`。
 
-推荐 Home Assistant Core 2026.2.3 或更高版本。隔离测试使用 2026.2.3 和模拟接口。兼容性取决于所在城市、燃气表类型和服务方接口，项目没有覆盖所有城市和型号。
+安装文件后，按[配置步骤](docs/install.zh-Hans.md#configure)添加燃气表，填入三项授权信息，再核对余额和抄表时间。[示例仪表盘](docs/install.zh-Hans.md#dashboard)可按需导入。
+
+最低支持 Home Assistant Core 2026.2.3。兼容性取决于所在城市、燃气表类型和服务方接口。
 
 ## 能看到什么
 

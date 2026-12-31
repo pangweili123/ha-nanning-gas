@@ -12,18 +12,16 @@ View your Zhongran Online meter balance, total gas consumption and reading time 
 
 | Situation | Recommended route |
 | --- | --- |
-| Private repository with access, or a downloaded installation archive | [Install the ZIP manually](docs/install.en.md#zip) |
-| Public repository and HACS already installed | [Add a custom repository in HACS](docs/install.en.md#hacs) |
-| No HACS yet | Use the manual route or [install HACS](https://www.hacs.xyz/docs/use/download/download/) |
+| Home Assistant 2026.11 or later | [Add from link in Settings → Marketplace](docs/install.en.md#marketplace) |
+| Home Assistant 2026.2.3 through 2026.10 with HACS installed | [Add a custom repository in HACS](docs/install.en.md#hacs) |
+| Prefer to copy the files yourself | [Install the ZIP manually](docs/install.en.md#zip) |
 | Existing installation | [Back up and check the upgrade path](docs/install.en.md#upgrade) |
 
-1. Get the [v2.0.0 installation archive](https://github.com/pangweili123/ha-nanning-gas/releases/tag/v2.0.0) or download via HACS. **HACS cannot download from a private repository.**
-2. For a manual installation, check that `custom_components/nanning_gas/manifest.json` exists relative to the folder containing `configuration.yaml`.
-3. Restart Home Assistant. Open **Settings → Devices & services → Add integration** and search for `Nanning Gas` or `南宁燃气`.
-4. Enter a label and the three authorization fields. Open the device and check its balance and reading time. No credentials need to be added to YAML.
-5. To reproduce the optional dashboard, follow the [dashboard instructions](docs/install.en.md#dashboard) and replace the example entity prefix with your meter's prefix.
+For Marketplace or HACS, add `https://github.com/pangweili123/ha-nanning-gas` as a custom repository. For manual installation, download `nanning_gas-2.0.1.zip` from the [v2.0.1 release](https://github.com/pangweili123/ha-nanning-gas/releases/tag/v2.0.1).
 
-Use Home Assistant Core 2026.2.3 or later. The isolated test environment used 2026.2.3 with simulated responses. Compatibility depends on the local utility, meter model and provider API. Other cities and meter models may behave differently.
+After installing the files, [set up the meter](docs/install.en.md#configure) with the three authorization values and check its balance and reading time. You can also add the [optional dashboard](docs/install.en.md#dashboard).
+
+The minimum supported version is Home Assistant Core 2026.2.3. Compatibility depends on the local utility, meter model and provider API.
 
 ## What you get
 
