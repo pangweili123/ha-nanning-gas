@@ -1,10 +1,19 @@
 """Home Assistant lifecycle for private, independently configured meters."""
 import json
 from pathlib import Path
+
+import voluptuous as vol
+
 from homeassistant.config_entries import SOURCE_IMPORT
 from homeassistant.const import Platform
 from homeassistant.helpers.storage import Store
 from .const import DOMAIN
+
+# A legacy YAML key acts only as an opt-in marker. Credentials are never
+# consumed from YAML or echoed in validation errors. Keep other domains intact.
+CONFIG_SCHEMA = vol.Schema(
+    {vol.Optional(DOMAIN): lambda _ignored: {}}, extra=vol.ALLOW_EXTRA
+)
 
 PLATFORMS = (Platform.SENSOR, Platform.BUTTON)
 
